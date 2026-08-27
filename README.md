@@ -6,15 +6,17 @@ between their score and a market-ready one becomes the reason to talk to an advi
 
 > ⚠️ **Disclaimer** — Independent concept / internal demonstration. **Not affiliated with,
 > authorized by, or endorsed by RSM US LLP or RSM International.** All trademarks belong to
-> their respective owners. The scoring model is illustrative and is not accounting, tax,
-> valuation, or investment advice.
+> their respective owners. Styling reproduces publicly visible rsmus.com design tokens for
+> evaluation purposes; the logo is a CSS approximation, not the official asset. The scoring
+> model is illustrative and is not accounting, tax, valuation, or investment advice.
 
 ## Live demo
 
 `https://nightschuy.github.io/rsm-exit-readiness/`
 
 Click **Pitch mode** (top right) for the built-in speaker notes — funnel positioning,
-scoring model, lead routing, and tracking plan. The page pitches itself in the meeting.
+scoring model, lead routing, brand-fidelity notes, and the AEM mapping. The page
+pitches itself in the meeting.
 
 ## The mechanic
 
@@ -67,13 +69,51 @@ rather than guessed at.
 
 ## Tech
 
-Single static `index.html`. No build step, no dependencies, no framework. Inter via
-Google Fonts; everything else is inline.
+Single static `index.html`. No build step, no dependencies, no framework.
 
-- Brand tokens are four CSS variables at the top of the file — swap them and the page re-skins
+### Brand fidelity
+
+Design tokens were read from the live rsmus.com stylesheet rather than approximated:
+
+| Token | Value | Source |
+|-------|-------|--------|
+| Primary green | `#3f9c35` | `.cmp-button._green primary` |
+| Hover green | `#2b6c25` | `--primary-hover-green` |
+| Headline band | `#009cd9` | hero h1 background |
+| Primary blue | `#007eb4` | `--primary-blue` |
+| Gray ramp | `#515356` / `#63666a` / `#888b8d` | `--primary-*-grey` |
+| Navy | `#27455c` | hero panel |
+
+Matched from the live site:
+
+- **`border-radius: 0`** on every component
+- **Headings at weight 300**, no negative tracking — the rsmus.com h1/h2 treatment
+- **Blue headline band** over the navy hero — the signature hero move
+- **Buttons** at 18px/400 with `14px 30px 13px` padding
+- **High Contrast toggle** in a blue utility bar — rsmus.com ships one instead of a dark theme, so this does too (preference persists per browser)
+
+Two substitutions, both disclosed in the page footer:
+
+- **Prelo** is licensed and self-hosted on rsmus.com, so this uses **Barlow** at the same 300/500/700 weights. Swap `--font-sans` and it is on-brand for real.
+- The **logo is a CSS approximation**, not the official asset.
+
+Two colors are derived rather than lifted: `--rsm-orange-dark` and `--rsm-pink-dark` are darkened variants of the brand secondaries, used only where white text sits on them and the source values would fail contrast.
+
+### AEM mapping
+
+Class names follow the Core Components convention already in use on rsmus.com —
+`cmp-globalheader`, `cmp-hero`, `cmp-button`, `cmp-card`, `cmp-cta`, `cmp-footer` —
+so this reads as a component composition rather than a one-off page.
+
+- Hero, CTA and footer map to existing components
+- The assessment is the one new component: a multifield of questions, each with options, points, and two rich-text findings fields
+- Tier thresholds and tier copy are authorable, not hard-coded
+- Scoring is client-side, so the page can be cached at the edge
+
+### Other
+
 - Keyboard operable (1–4 to answer, arrows to move, Backspace to go back)
 - Screen-reader labelled radiogroup; honours `prefers-reduced-motion`
-- Light and dark themes
 - `?embed=1` strips the page chrome for an iframe drop-in
 
 ## Run locally
