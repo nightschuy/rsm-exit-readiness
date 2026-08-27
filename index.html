@@ -218,6 +218,51 @@ body.hc .cmp-hero .lede{color:#fff}
   font-variant-numeric:tabular-nums;min-width:22px;
 }
 
+/* ---------- Audience selector (segmentation, not a scored question) ---------- */
+.audience{margin:0 0 34px}
+.audience .lab{
+  font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--rsm-gray-light);margin-bottom:14px;
+}
+.audience .opts{display:flex;flex-wrap:wrap;gap:10px}
+.aud-opt{
+  font-size:16px;font-weight:400;padding:11px 18px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--rsm-gray-dark);
+  transition:all .16s var(--ease);
+}
+.aud-opt:hover{border-color:var(--rsm-green);color:var(--rsm-green)}
+.aud-opt[aria-pressed="true"]{
+  background:var(--rsm-green-tint);border-color:var(--rsm-green);
+  color:var(--rsm-green-hover);font-weight:600;
+}
+.aud-opt:focus-visible{outline:3px solid var(--rsm-blue);outline-offset:2px}
+
+/* ---------- Campaign routing ---------- */
+.placeholder-tag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;padding:3px 8px;margin-left:9px;vertical-align:middle;
+  background:var(--rsm-yellow);color:#3d2c05;
+}
+.routing{border:1px solid var(--line);border-top:3px solid var(--rsm-blue);padding:28px 30px;margin-top:26px}
+.routing .rt-head{
+  font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--rsm-gray-light);margin-bottom:16px;
+}
+.routing .rt-name{font-size:24px;font-weight:300;color:var(--rsm-heading);line-height:1.25;margin-bottom:6px}
+.routing .rt-meta{font-size:15px;color:var(--rsm-gray-light);margin-bottom:14px}
+.routing .rt-blurb{font-size:17px;color:var(--rsm-gray-med);line-height:1.6}
+.routing .rt-offering{
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft);
+}
+.routing .rt-offering .o-name{font-size:18px;font-weight:600;color:var(--rsm-gray-dark);margin-bottom:5px}
+.routing .rt-offering .o-blurb{font-size:16px;color:var(--rsm-gray-med);line-height:1.55}
+.route-line{
+  margin-top:18px;padding-top:15px;border-top:1px solid var(--line-soft);
+  font-size:15px;color:var(--rsm-gray-light);
+}
+.route-line b{font-weight:600;color:var(--rsm-gray-med)}
+.route-line .sep{margin:0 8px;color:var(--line)}
+
 /* ---------- Progress ---------- */
 .progress-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:16px}
 .progress-label{
@@ -512,6 +557,11 @@ body.embed .cmp-hero{padding-top:44px}
         </div>
       </div>
 
+      <div class="audience">
+        <div class="lab" id="audLab">First — which best describes you?</div>
+        <div class="opts" id="audOpts" role="group" aria-labelledby="audLab"></div>
+      </div>
+
       <button class="cmp-button" id="startBtn">
         Start the assessment
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -604,6 +654,8 @@ body.embed .cmp-hero{padding-top:44px}
       <div class="detail" id="detail">
         <div class="section-label">Your findings</div>
         <div id="findings"></div>
+
+        <div class="routing" id="routing"></div>
 
         <div class="cmp-cta">
           <h2 id="ctaHead">Turn this into a plan</h2>
@@ -710,6 +762,54 @@ body.embed .cmp-hero{padding-top:44px}
     </section>
 
     <section>
+      <h3>Campaign integration</h3>
+      <p>
+        The assessment feeds two campaigns rather than a generic contact form. The
+        weakest dimension decides the route, because that is the gap the visitor
+        just told us about — audience only breaks the tie when nothing scores badly.
+      </p>
+      <table class="route-table">
+        <thead><tr><th>Weakest dimension</th><th>Routes to</th></tr></thead>
+        <tbody>
+          <tr><td>Structure and Tax</td><td>Protect Returns Across the Lifecycle</td></tr>
+          <tr><td>Financial Quality</td><td>Driving Preference / Conviction Advantage</td></tr>
+          <tr><td>Transition Timeline</td><td>Driving Preference / Conviction Advantage</td></tr>
+          <tr><td>Management Depth</td><td>Driving Preference / Value Velocity</td></tr>
+          <tr><td>Revenue Durability</td><td>Driving Preference / Value Velocity</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px">
+        The logic: pre-close confidence questions pull toward <strong>Conviction
+        Advantage</strong>, post-close operating questions pull toward <strong>Value
+        Velocity</strong>, and anything structural or after-tax pulls toward the tax
+        campaign. Audience is captured on the intro as segmentation — it never touches
+        the score.
+      </p>
+      <p>
+        Every event carries <code>audience</code>, <code>campaign</code> and
+        <code>offering</code>, so completions attribute to a campaign instead of
+        landing in one undifferentiated pool.
+      </p>
+    </section>
+
+    <section>
+      <h3>What the campaign team owns</h3>
+      <p>
+        All campaign messaging lives in a single <code>CAMPAIGNS</code> object at the
+        top of the script. Nothing else needs editing to swap copy.
+      </p>
+      <ul>
+        <li><strong>Every campaign string here is a placeholder</strong>, tagged in
+            yellow on the page. The structure was inferred from the campaign names
+            only — none of it is approved positioning</li>
+        <li>Campaign leads supply audience framing, proof points, and CTA language</li>
+        <li>Set <code>SHOW_PLACEHOLDER_FLAGS = false</code> to drop the demo tags</li>
+        <li>The routing matrix itself is the thing worth arguing about in the review —
+            it is one object, deliberately easy to change</li>
+      </ul>
+    </section>
+
+    <section>
       <h3>Scoring model</h3>
       <p>
         Five dimensions, 0–4 points each, 20 total. Each dimension maps to a distinct
@@ -761,6 +861,8 @@ body.embed .cmp-hero{padding-top:44px}
     <section>
       <h3>What is faked here</h3>
       <ul>
+        <li><strong>All campaign copy is placeholder</strong> — inferred from campaign
+            names, not from approved messaging</li>
         <li>Form does not submit — no endpoint, nothing stored, no consent handling</li>
         <li>CTAs are inert; they need real scheduler and CRM destinations</li>
         <li>Benchmark thresholds are illustrative and need practice-team sign-off</li>
@@ -907,9 +1009,110 @@ var TIERS = [
 ];
 
 /* ============================================================
+   CAMPAIGN INTEGRATION  <<< THE ONLY BLOCK THE CAMPAIGN TEAM EDITS
+
+   Every string marked PLACEHOLDER is written to be replaced. They are
+   deliberately generic: the structure below was inferred from the campaign
+   NAMES only, so nothing here should be read as approved positioning.
+   Campaign leads supply the real audience framing, proof points and CTA
+   language; the routing logic underneath does not change.
+
+   Set SHOW_PLACEHOLDER_FLAGS to false to hide the yellow demo tags once
+   real copy is in.
+   ============================================================ */
+var SHOW_PLACEHOLDER_FLAGS = true;
+
+var CAMPAIGNS = {
+  protect: {
+    id:'protect-returns-across-the-lifecycle',
+    name:'Protect Returns Across the Lifecycle',
+    discipline:'Tax',
+    audience:'PE funds and portfolio companies',
+    blurb:'PLACEHOLDER — one or two sentences on how the tax campaign frames ' +
+          'protecting returns from acquisition through hold and exit. Campaign ' +
+          'team to supply approved language.',
+    placeholder:true,
+    offerings:{}
+  },
+  preference: {
+    id:'driving-preference-across-the-deal',
+    name:'Driving Preference Across the Deal',
+    discipline:'Transaction advisory',
+    audience:'PE funds and corporate acquirers',
+    blurb:'PLACEHOLDER — one or two sentences on how the campaign builds ' +
+          'preference across the deal lifecycle. Campaign team to supply ' +
+          'approved language.',
+    placeholder:true,
+    offerings:{
+      conviction:{
+        id:'conviction-advantage',
+        name:'Conviction Advantage',
+        blurb:'PLACEHOLDER — what this offering does for a buyer forming a view ' +
+              'on an asset, and why it earns preference. Campaign team to supply.'
+      },
+      velocity:{
+        id:'value-velocity',
+        name:'Value Velocity',
+        blurb:'PLACEHOLDER — what this offering does after close to move value ' +
+              'creation faster. Campaign team to supply.'
+      }
+    }
+  }
+};
+
+/* Audience is segmentation, not a scored question — it never touches the score.
+   Each audience carries the campaign it falls back to when no dimension is weak. */
+var AUDIENCES = [
+  {id:'pe',        label:'Private equity fund',     campaign:'preference', offering:'conviction'},
+  {id:'portco',    label:'Portfolio company',       campaign:'preference', offering:'velocity'},
+  {id:'corporate', label:'Corporate acquirer',      campaign:'preference', offering:'conviction'},
+  {id:'owner',     label:'Founder or owner-operator', campaign:'protect',  offering:null}
+];
+
+/* Which campaign owns each dimension. This is the routing matrix the web and
+   campaign teams should argue about — it is the whole integration in one object. */
+var DIMENSION_ROUTING = {
+  'Financial Quality':   {campaign:'preference', offering:'conviction'},
+  'Management Depth':    {campaign:'preference', offering:'velocity'},
+  'Revenue Durability':  {campaign:'preference', offering:'velocity'},
+  'Structure and Tax':   {campaign:'protect',    offering:null},
+  'Transition Timeline': {campaign:'preference', offering:'conviction'}
+};
+
+function campaignFor(key, offeringKey){
+  var c = CAMPAIGNS[key];
+  if (!c) return null;
+  return {campaign:c, offering: offeringKey ? c.offerings[offeringKey] : null};
+}
+
+/* Primary route = the campaign owning the weakest dimension, because that is
+   the gap the visitor just told us about. Ties break to the earliest question.
+   With nothing weak, fall back to the audience default. */
+function primaryRoute(){
+  var worstIdx = -1, worstPts = 99;
+  QUESTIONS.forEach(function(q, i){
+    if (answers[i] === null) return;
+    var pts = q.options[answers[i]].points;
+    if (pts < worstPts){ worstPts = pts; worstIdx = i; }
+  });
+  var aud = AUDIENCES.filter(function(a){ return a.id === audience; })[0] || AUDIENCES[3];
+  if (worstIdx === -1 || worstPts >= 3){
+    return Object.assign(campaignFor(aud.campaign, aud.offering), {reason:'audience', dimension:null});
+  }
+  var r = DIMENSION_ROUTING[QUESTIONS[worstIdx].dim] || {campaign:aud.campaign, offering:aud.offering};
+  return Object.assign(campaignFor(r.campaign, r.offering),
+                       {reason:'dimension', dimension:QUESTIONS[worstIdx].dim});
+}
+
+function phTag(on){
+  return (on && SHOW_PLACEHOLDER_FLAGS) ? '<span class="placeholder-tag">Placeholder copy</span>' : '';
+}
+
+/* ============================================================
    STATE
    ============================================================ */
 var idx = 0;
+var audience = 'owner';
 var answers = new Array(QUESTIONS.length).fill(null);
 var completed = false;
 var started = false;
@@ -998,6 +1201,31 @@ function severity(points){
   return 'alert';
 }
 
+/* Shows the marketing team, on every card, which campaign owns that gap. */
+function routeLineFor(dim){
+  var r = DIMENSION_ROUTING[dim];
+  if (!r) return '';
+  var c = CAMPAIGNS[r.campaign];
+  var o = r.offering ? c.offerings[r.offering] : null;
+  return '<div class="route-line">Routes to <b>' + c.name + '</b>' +
+         (o ? '<span class="sep">/</span><b>' + o.name + '</b>' : '') + '</div>';
+}
+
+function renderRouting(){
+  var r = primaryRoute();
+  if (!r || !r.campaign){ $('routing').innerHTML = ''; return r; }
+  var c = r.campaign, o = r.offering;
+  $('routing').innerHTML =
+    '<div class="rt-head">Recommended next step</div>' +
+    '<div class="rt-name">' + c.name + phTag(c.placeholder) + '</div>' +
+    '<div class="rt-meta">' + c.discipline + ' &middot; ' + c.audience +
+      (r.dimension ? ' &middot; matched on ' + r.dimension : ' &middot; matched on audience') + '</div>' +
+    '<div class="rt-blurb">' + c.blurb + '</div>' +
+    (o ? '<div class="rt-offering"><div class="o-name">' + o.name + '</div>' +
+         '<div class="o-blurb">' + o.blurb + '</div></div>' : '');
+  return r;
+}
+
 function finish(){
   completed = true;
   var score = totalScore();
@@ -1051,9 +1279,12 @@ function finish(){
         '<div><dt>What you told us</dt><dd><strong>' + opt.label + '</strong></dd></div>' +
         '<div><dt>What it means to a buyer</dt><dd>' + opt.means + '</dd></div>' +
         '<div><dt>Where to start</dt><dd>' + opt.next + '</dd></div>' +
-      '</dl>';
+      '</dl>' +
+      routeLineFor(q.dim);
     wrapEl.appendChild(card);
   });
+
+  var route = renderRouting();
 
   show('results');
 
@@ -1068,7 +1299,13 @@ function finish(){
     }, 42);
   }, 120);
 
-  track('assessment_complete', {score:score, max:20, tier:tier.name});
+  track('assessment_complete', {
+    score: score, max: 20, tier: tier.name,
+    audience: audience,
+    campaign: route && route.campaign ? route.campaign.id : null,
+    offering: route && route.offering ? route.offering.id : null,
+    matched_on: route ? route.reason : null
+  });
 }
 
 /* Timeline segment drives lead routing in production. */
@@ -1118,10 +1355,14 @@ $('gateForm').addEventListener('submit', function(e){
   var tier  = tierFor(score);
 
   // Production: POST to marketing automation here. Nothing leaves the page in this demo.
+  var route = primaryRoute();
   track('generate_lead', {
     score: score,
     tier: tier.name,
     timeline_segment: timelineSegment(),
+    audience: audience,
+    campaign: route && route.campaign ? route.campaign.id : null,
+    offering: route && route.offering ? route.offering.id : null,
     email_domain: val.split('@')[1] || ''
   });
 
@@ -1134,9 +1375,29 @@ $('gateForm').addEventListener('submit', function(e){
 /* ============================================================
    CONTROLS
    ============================================================ */
+/* Audience chips */
+(function renderAudience(){
+  var box = $('audOpts');
+  AUDIENCES.forEach(function(aud){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'aud-opt';
+    b.textContent = aud.label;
+    b.setAttribute('aria-pressed', aud.id === audience ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      audience = aud.id;
+      Array.prototype.forEach.call(box.children, function(el){
+        el.setAttribute('aria-pressed', el === b ? 'true' : 'false');
+      });
+      track('assessment_audience', {audience:aud.id, label:aud.label});
+    });
+    box.appendChild(b);
+  });
+})();
+
 $('startBtn').addEventListener('click', function(){
   started = true;
-  track('assessment_start', {});
+  track('assessment_start', {audience:audience});
   idx = 0;
   renderQuestion();
   show('question');
@@ -1160,11 +1421,15 @@ $('restartBtn').addEventListener('click', function(){
 });
 
 $('ctaPrimary').addEventListener('click', function(){
-  track('assessment_cta', {cta:'schedule_conversation', score:totalScore()});
+  var r1 = primaryRoute();
+  track('assessment_cta', {cta:'schedule_conversation', score:totalScore(), audience:audience,
+    campaign: r1 && r1.campaign ? r1.campaign.id : null});
   alert('Demo — this routes to the scheduling tool, pre-filled with the score and timeline segment.');
 });
 $('ctaSecondary').addEventListener('click', function(){
-  track('assessment_cta', {cta:'email_report', score:totalScore()});
+  var r2 = primaryRoute();
+  track('assessment_cta', {cta:'email_report', score:totalScore(), audience:audience,
+    campaign: r2 && r2.campaign ? r2.campaign.id : null});
   alert('Demo — this triggers the PDF report send from the marketing automation platform.');
 });
 

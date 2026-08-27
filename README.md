@@ -99,6 +99,38 @@ Two substitutions, both disclosed in the page footer:
 
 Two colors are derived rather than lifted: `--rsm-orange-dark` and `--rsm-pink-dark` are darkened variants of the brand secondaries, used only where white text sits on them and the source values would fail contrast.
 
+### Campaign integration
+
+The assessment routes into two campaigns rather than a generic contact form.
+The **weakest dimension** decides the route — that is the gap the visitor just
+disclosed. Audience only breaks the tie when nothing scores badly.
+
+| Weakest dimension | Routes to |
+|---|---|
+| Structure and Tax | Protect Returns Across the Lifecycle |
+| Financial Quality | Driving Preference / Conviction Advantage |
+| Transition Timeline | Driving Preference / Conviction Advantage |
+| Management Depth | Driving Preference / Value Velocity |
+| Revenue Durability | Driving Preference / Value Velocity |
+
+Pre-close confidence questions pull toward Conviction Advantage; post-close
+operating questions pull toward Value Velocity; anything structural or
+after-tax pulls toward the tax campaign. Audience (PE fund / portfolio company /
+corporate acquirer / founder-operator) is captured on the intro as segmentation
+and never touches the score.
+
+Every analytics event carries `audience`, `campaign` and `offering`, so
+completions attribute to a campaign instead of one undifferentiated pool.
+
+> **All campaign copy in this build is placeholder.** The structure was inferred
+> from the campaign names alone — none of it is approved positioning, and it is
+> tagged in yellow on the page so nobody mistakes it for real messaging.
+> Campaign leads supply the actual audience framing, proof points and CTA
+> language by editing the single `CAMPAIGNS` object at the top of the script;
+> set `SHOW_PLACEHOLDER_FLAGS = false` to drop the tags. The routing matrix
+> lives in `DIMENSION_ROUTING` — one object, deliberately easy to argue about
+> and change.
+
 ### AEM mapping
 
 Class names follow the Core Components convention already in use on rsmus.com —
