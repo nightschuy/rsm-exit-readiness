@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit Readiness Assessment — Concept Demo</title>
+<meta name="description" content="A five-question exit readiness assessment concept — bottom-of-funnel campaign asset demo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRAND TOKENS
+   Sourced from prior internal concept work. Swap these four
+   values for the official brand tokens and the whole page
+   re-skins — nothing else is hard-coded to a brand color.
+   ============================================================ */
+:root{
+  --brand-green:#4a8c3f;
+  --brand-green-dark:#3a6f31;
+  --brand-gray:#6d6e71;
+  --brand-blue:#2ea8d5;
+
+  --ink:#14171a;
+  --ink-2:#4a4f55;
+  --ink-3:#7c838b;
+  --line:#e3e7ea;
+  --line-2:#eef1f3;
+  --bg:#ffffff;
+  --surface:#f7f9fa;
+  --surface-2:#eef2f4;
+
+  --warn:#a85f12;
+  --alert:#b2453a;
+
+  /* Foreground for anything sitting on a brand/status fill. Flips in dark
+     mode, where the fills lighten and white text would fail contrast. */
+  --on-brand:#ffffff;
+
+  --radius:10px;
+  --radius-lg:16px;
+  --shadow:0 1px 2px rgba(20,23,26,.05),0 8px 24px rgba(20,23,26,.06);
+  --shadow-lg:0 2px 4px rgba(20,23,26,.06),0 20px 48px rgba(20,23,26,.10);
+  --maxw:760px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#eef1f3; --ink-2:#b6bdc4; --ink-3:#868e96;
+    --line:#2b3136; --line-2:#232a2f;
+    --bg:#0f1316; --surface:#161b1f; --surface-2:#1d2429;
+    --brand-green:#6cb45e; --brand-green-dark:#8ccc7e;
+    --warn:#d98a3a; --alert:#e0776a;
+    --on-brand:#0f1316;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 20px 48px rgba(0,0,0,.45);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+
+/* ---------- Masthead ---------- */
+.masthead{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:14px;
+  padding:14px 24px; background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.wordmark{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.wordmark .mark{
+  width:26px;height:26px;border-radius:5px;
+  background:var(--brand-green); flex-shrink:0;
+  display:grid;place-items:center;
+}
+.wordmark .mark span{
+  width:9px;height:9px;border-radius:2px;background:var(--on-brand);
+}
+.wordmark .name{
+  font-weight:700;font-size:16px;letter-spacing:.16em;color:var(--ink);
+}
+.masthead .divider{width:1px;height:20px;background:var(--line)}
+.masthead .ctx{
+  font-size:13.5px;color:var(--ink-2);font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.masthead .spacer{flex:1}
+.chip{
+  font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  color:var(--ink-3);background:var(--surface);white-space:nowrap;
+}
+.pitch-toggle{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  transition:all .18s var(--ease);
+}
+.pitch-toggle:hover{border-color:var(--brand-green);color:var(--brand-green)}
+.pitch-toggle[aria-pressed="true"]{
+  background:var(--brand-green);border-color:var(--brand-green);color:var(--on-brand);
+}
+.pitch-toggle .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+main{padding:56px 0 96px}
+.screen{display:none;animation:enter .4s var(--ease) both}
+.screen.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .screen{animation:none}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+
+/* ---------- Intro ---------- */
+.eyebrow{
+  font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--brand-green);margin-bottom:18px;
+}
+h1{
+  font-size:clamp(32px,5.4vw,50px);line-height:1.1;
+  letter-spacing:-.025em;font-weight:700;margin-bottom:20px;
+}
+.lede{font-size:18.5px;line-height:1.6;color:var(--ink-2);max-width:60ch}
+.meta-row{
+  display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 34px;
+}
+.meta-item{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:500;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line);
+  padding:8px 14px;border-radius:999px;
+}
+.meta-item svg{flex-shrink:0;color:var(--brand-green)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:var(--radius);border:1px solid transparent;
+  background:var(--brand-green);color:var(--on-brand);font-size:15.5px;font-weight:600;
+  cursor:pointer;transition:all .18s var(--ease);
+}
+.btn:hover{background:var(--brand-green-dark);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-ghost{
+  background:transparent;color:var(--ink-2);border-color:var(--line);
+}
+.btn-ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink-3);box-shadow:none}
+.btn-lg{padding:16px 32px;font-size:16.5px}
+.note{font-size:13px;color:var(--ink-3);margin-top:16px}
+
+.preview-list{
+  margin-top:44px;padding-top:32px;border-top:1px solid var(--line);
+}
+.preview-list h3{
+  font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:18px;
+}
+.preview-list ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.preview-list li{
+  display:flex;gap:14px;align-items:baseline;
+  font-size:15px;color:var(--ink-2);padding:9px 0;
+  border-bottom:1px solid var(--line-2);
+}
+.preview-list li:last-child{border-bottom:0}
+.preview-list .n{
+  font-size:12px;font-weight:700;color:var(--brand-green);
+  font-variant-numeric:tabular-nums;min-width:18px;
+}
+
+/* ---------- Progress ---------- */
+.progress-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+}
+.progress-label{
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.progress-dims{font-size:12.5px;font-weight:600;color:var(--brand-green)}
+.progress-track{
+  height:3px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:40px;
+}
+.progress-fill{
+  height:100%;background:var(--brand-green);border-radius:999px;
+  width:0;transition:width .45s var(--ease);
+}
+
+/* ---------- Question ---------- */
+.q-text{
+  font-size:clamp(24px,3.6vw,31px);line-height:1.25;letter-spacing:-.02em;
+  font-weight:600;margin-bottom:12px;
+}
+.q-sub{font-size:15.5px;color:var(--ink-2);margin-bottom:28px;max-width:58ch}
+.options{display:grid;gap:10px}
+.option{
+  display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;
+  padding:17px 19px;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--bg);
+  cursor:pointer;transition:all .16s var(--ease);
+}
+.option:hover{border-color:var(--brand-green);background:var(--surface)}
+.option:focus-visible{outline:2px solid var(--brand-blue);outline-offset:2px}
+.option[aria-checked="true"]{
+  border-color:var(--brand-green);
+  box-shadow:inset 0 0 0 1px var(--brand-green);
+  background:var(--surface);
+}
+.option .radio{
+  width:19px;height:19px;border-radius:50%;border:1.5px solid var(--ink-3);
+  flex-shrink:0;margin-top:2px;display:grid;place-items:center;
+  transition:all .16s var(--ease);
+}
+.option[aria-checked="true"] .radio{border-color:var(--brand-green);background:var(--brand-green)}
+.option .radio::after{
+  content:'';width:7px;height:7px;border-radius:50%;background:var(--on-brand);
+  transform:scale(0);transition:transform .16s var(--ease);
+}
+.option[aria-checked="true"] .radio::after{transform:scale(1)}
+.option .body{flex:1;min-width:0}
+.option .label{display:block;font-size:15.5px;font-weight:500;line-height:1.45}
+.option .hint{display:block;font-size:13.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+.option .key{
+  font-size:11px;font-weight:700;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:4px;
+  padding:2px 6px;flex-shrink:0;margin-top:2px;
+}
+.q-nav{display:flex;align-items:center;gap:12px;margin-top:32px}
+.q-nav .spacer{flex:1}
+.kbd-hint{font-size:12.5px;color:var(--ink-3)}
+.kbd-hint b{
+  font-weight:600;color:var(--ink-2);border:1px solid var(--line);
+  border-radius:4px;padding:1px 5px;font-size:11px;
+}
+
+/* ---------- Results ---------- */
+.score-block{
+  display:flex;gap:36px;align-items:center;flex-wrap:wrap;
+  padding:34px;border-radius:var(--radius-lg);
+  border:1px solid var(--line);background:var(--surface);margin-bottom:34px;
+}
+.dial{position:relative;width:150px;height:150px;flex-shrink:0}
+.dial svg{transform:rotate(-90deg);display:block}
+.dial .track{stroke:var(--line);}
+.dial .val{
+  stroke:var(--brand-green);stroke-linecap:round;
+  transition:stroke-dashoffset 1.1s var(--ease);
+}
+.dial .readout{
+  position:absolute;inset:0;display:grid;place-content:center;text-align:center;
+}
+.dial .num{
+  font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.dial .den{font-size:12.5px;color:var(--ink-3);font-weight:500;margin-top:5px}
+.score-copy{flex:1;min-width:250px}
+.tier-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;margin-bottom:14px;
+  background:var(--brand-green);color:var(--on-brand);
+}
+.tier-badge.t-warn{background:var(--warn)}
+.tier-badge.t-alert{background:var(--alert)}
+.tier-badge.t-blue{background:var(--brand-blue)}
+.score-copy h2{
+  font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px;
+}
+.score-copy p{font-size:15.5px;color:var(--ink-2);line-height:1.6}
+
+.section-label{
+  font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:18px;
+}
+.bars{display:grid;gap:15px;margin-bottom:40px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.bar-name{font-size:14.5px;font-weight:500}
+.bar-score{
+  font-size:12.5px;font-weight:600;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.bar-track{
+  grid-column:1/-1;height:6px;border-radius:999px;background:var(--line);overflow:hidden;
+}
+.bar-fill{
+  height:100%;border-radius:999px;background:var(--brand-green);
+  width:0;transition:width .8s var(--ease);
+}
+.bar-fill.f-warn{background:var(--warn)}
+.bar-fill.f-alert{background:var(--alert)}
+
+/* ---------- Gate ---------- */
+.gate{
+  position:relative;border-radius:var(--radius-lg);
+  border:1px solid var(--line);overflow:hidden;margin-bottom:40px;
+}
+.gate-teaser{
+  padding:26px 28px 0;filter:blur(5px);opacity:.5;
+  pointer-events:none;user-select:none;height:150px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);
+}
+.gate-teaser .tz{height:11px;border-radius:4px;background:var(--surface-2);margin-bottom:11px}
+.gate-teaser .tz.w1{width:38%;height:15px;background:var(--line)}
+.gate-teaser .tz.w2{width:92%}
+.gate-teaser .tz.w3{width:78%}
+.gate-teaser .tz.w4{width:85%}
+.gate-teaser .tz.w5{width:46%;height:15px;background:var(--line);margin-top:24px}
+.gate-teaser .tz.w6{width:88%}
+.gate-panel{
+  position:relative;padding:26px 28px 28px;background:var(--bg);
+  border-top:1px solid var(--line);
+}
+.gate-panel h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:7px}
+.gate-panel p{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.form-row input{
+  flex:1;min-width:220px;padding:13px 15px;font:inherit;font-size:15px;
+  border-radius:var(--radius);border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);transition:border-color .16s var(--ease);
+}
+.form-row input::placeholder{color:var(--ink-3)}
+.form-row input:focus{outline:none;border-color:var(--brand-green);box-shadow:0 0 0 3px rgba(74,140,63,.14)}
+.form-row input[aria-invalid="true"]{border-color:var(--alert)}
+.form-err{font-size:13px;color:var(--alert);margin-top:9px;display:none}
+.form-err.show{display:block}
+.gate-fine{font-size:12.5px;color:var(--ink-3);margin-top:14px;line-height:1.5}
+
+/* ---------- Breakdown ---------- */
+.detail{display:none}
+.detail.unlocked{display:block;animation:enter .45s var(--ease) both}
+.finding{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px 26px;margin-bottom:14px;background:var(--bg);
+}
+.finding-head{
+  display:flex;align-items:center;gap:11px;margin-bottom:16px;flex-wrap:wrap;
+}
+.finding-dim{
+  font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.pill{
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;color:var(--on-brand);background:var(--brand-green);
+}
+.pill.p-warn{background:var(--warn)}
+.pill.p-alert{background:var(--alert)}
+.finding dl{margin:0;display:grid;gap:15px}
+.finding dt{
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:5px;
+}
+.finding dd{margin:0;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.finding dd strong{color:var(--ink);font-weight:600}
+
+/* ---------- CTA ---------- */
+.cta{
+  margin-top:40px;padding:36px;border-radius:var(--radius-lg);
+  background:var(--ink);color:#fff;
+}
+@media (prefers-color-scheme:dark){.cta{background:var(--surface-2);border:1px solid var(--line)}}
+.cta h2{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-bottom:11px;line-height:1.25}
+.cta p{font-size:15.5px;color:rgba(255,255,255,.72);margin-bottom:24px;max-width:52ch}
+@media (prefers-color-scheme:dark){.cta p{color:var(--ink-2)}}
+.cta .btn-row{display:flex;gap:11px;flex-wrap:wrap}
+.cta .btn-outline{
+  background:transparent;border-color:rgba(255,255,255,.28);color:#fff;
+}
+.cta .btn-outline:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.5)}
+@media (prefers-color-scheme:dark){
+  .cta .btn-outline{border-color:var(--line);color:var(--ink)}
+  .cta .btn-outline:hover{background:var(--bg)}
+}
+.restart{margin-top:30px;text-align:center}
+.restart button{
+  background:none;border:0;cursor:pointer;font-size:13.5px;color:var(--ink-3);
+  text-decoration:underline;text-underline-offset:3px;padding:6px;
+}
+.restart button:hover{color:var(--ink)}
+
+/* ---------- Pitch panel ---------- */
+.pitch{
+  position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);
+  background:var(--bg);border-left:1px solid var(--line);
+  box-shadow:var(--shadow-lg);z-index:60;
+  transform:translateX(100%);transition:transform .32s var(--ease);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.pitch.open{transform:none}
+.pitch-head{
+  position:sticky;top:0;background:var(--bg);z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 24px;border-bottom:1px solid var(--line);
+}
+.pitch-head h2{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pitch-head .close{
+  background:none;border:0;cursor:pointer;font-size:22px;line-height:1;
+  color:var(--ink-3);padding:4px 8px;border-radius:6px;
+}
+.pitch-head .close:hover{background:var(--surface);color:var(--ink)}
+.pitch-body{padding:24px}
+.pitch-body section{margin-bottom:30px}
+.pitch-body h3{
+  font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--brand-green);margin-bottom:11px;
+}
+.pitch-body p{font-size:14px;line-height:1.65;color:var(--ink-2);margin-bottom:11px}
+.pitch-body ul{margin:0;padding-left:19px;display:grid;gap:8px}
+.pitch-body li{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.pitch-body li strong{color:var(--ink);font-weight:600}
+.pitch-body code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+  background:var(--surface-2);padding:1.5px 5px;border-radius:4px;color:var(--ink);
+}
+.route-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.route-table th{
+  text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);
+  padding:0 10px 8px 0;border-bottom:1px solid var(--line);
+}
+.route-table td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+.route-table td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.scrim{
+  position:fixed;inset:0;background:rgba(20,23,26,.32);z-index:55;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ---------- Footer ---------- */
+footer{
+  border-top:1px solid var(--line);padding:26px 24px 40px;
+  font-size:12.5px;color:var(--ink-3);line-height:1.6;
+}
+footer .wrap{max-width:var(--maxw);padding:0}
+footer strong{color:var(--ink-2);font-weight:600}
+footer a{color:var(--ink-2)}
+
+/* ---------- Embed mode ---------- */
+body.embed .masthead,body.embed footer{display:none}
+body.embed main{padding-top:32px}
+
+@media (max-width:640px){
+  .masthead{padding:12px 16px;gap:10px}
+  .masthead .ctx,.masthead .divider{display:none}
+  .wrap{padding:0 18px}
+  main{padding:36px 0 64px}
+  .score-block{padding:24px;gap:24px}
+  .dial{width:124px;height:124px;margin:0 auto}
+  .finding{padding:20px}
+  .cta{padding:26px}
+  .option .key{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wordmark">
+    <div class="mark"><span></span></div>
+    <div class="name">RSM</div>
+  </div>
+  <div class="divider"></div>
+  <div class="ctx">Exit Readiness Assessment</div>
+  <div class="spacer"></div>
+  <div class="chip">Concept</div>
+  <button class="pitch-toggle" id="pitchToggle" aria-pressed="false" aria-controls="pitchPanel">
+    <span class="dot"></span> Pitch mode
+  </button>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <section class="screen active" id="screen-intro" aria-labelledby="introTitle">
+    <div class="eyebrow">Private Company Transition Advisory</div>
+    <h1 id="introTitle">How ready is your business for the day you sell it?</h1>
+    <p class="lede">
+      Most owners find out what a buyer will discount them for during diligence — when
+      it is too late to fix. Five questions, benchmarked against the issues that most
+      often reprice a deal, and you will see where you stand today.
+    </p>
+
+    <div class="meta-row">
+      <div class="meta-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        5 questions
+      </div>
+      <div class="meta-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        About 90 seconds
+      </div>
+      <div class="meta-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+        Score on the spot
+      </div>
+    </div>
+
+    <button class="btn btn-lg" id="startBtn">
+      Start the assessment
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="note">No cost, no obligation. Your score appears before we ask for anything.</p>
+
+    <div class="preview-list">
+      <h3>What we look at</h3>
+      <ol>
+        <li><span class="n">01</span><span>Quality and credibility of your financial reporting</span></li>
+        <li><span class="n">02</span><span>How much of the business depends on you personally</span></li>
+        <li><span class="n">03</span><span>Customer concentration and revenue durability</span></li>
+        <li><span class="n">04</span><span>Entity structure and after-tax proceeds</span></li>
+        <li><span class="n">05</span><span>Transition timeline and market preparation</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ QUESTION ============ -->
+  <section class="screen" id="screen-question" aria-labelledby="qText">
+    <div class="progress-head">
+      <div class="progress-label" id="progressLabel">Question 1 of 5</div>
+      <div class="progress-dims" id="progressDim">Financial Quality</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <h2 class="q-text" id="qText"></h2>
+    <p class="q-sub" id="qSub"></p>
+    <div class="options" id="options" role="radiogroup" aria-labelledby="qText"></div>
+
+    <div class="q-nav">
+      <button class="btn btn-ghost" id="backBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Back
+      </button>
+      <div class="spacer"></div>
+      <div class="kbd-hint">Press <b>1</b>–<b>4</b> to answer</div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="screen" id="screen-results" aria-labelledby="tierTitle">
+    <div class="score-block">
+      <div class="dial">
+        <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="track" cx="75" cy="75" r="64" fill="none" stroke-width="11"/>
+          <circle class="val" id="dialVal" cx="75" cy="75" r="64" fill="none" stroke-width="11"
+                  stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
+        </svg>
+        <div class="readout">
+          <div class="num" id="scoreNum">0</div>
+          <div class="den">of 20</div>
+        </div>
+      </div>
+      <div class="score-copy">
+        <div class="tier-badge" id="tierBadge">—</div>
+        <h2 id="tierTitle">—</h2>
+        <p id="tierCopy">—</p>
+      </div>
+    </div>
+
+    <div class="section-label">Where you scored</div>
+    <div class="bars" id="bars"></div>
+
+    <!-- Gate -->
+    <div class="gate" id="gate">
+      <div class="gate-teaser" aria-hidden="true">
+        <div class="tz w1"></div><div class="tz w2"></div><div class="tz w3"></div>
+        <div class="tz w4"></div><div class="tz w5"></div><div class="tz w6"></div>
+      </div>
+      <div class="gate-panel">
+        <h3>Unlock your full readiness report</h3>
+        <p>A question-by-question read on what a buyer would see, and what to fix first.</p>
+        <form class="form-row" id="gateForm" novalidate>
+          <input type="email" id="emailInput" placeholder="you@company.com"
+                 aria-label="Work email" autocomplete="email" required>
+          <button class="btn" type="submit">Show my report</button>
+        </form>
+        <div class="form-err" id="formErr">Enter a valid work email address.</div>
+        <p class="gate-fine">
+          Demo only — nothing is submitted or stored. In production this posts to the
+          marketing automation platform and routes by score.
+        </p>
+      </div>
+    </div>
+
+    <!-- Unlocked detail -->
+    <div class="detail" id="detail">
+      <div class="section-label">Your findings</div>
+      <div id="findings"></div>
+
+      <div class="cta">
+        <h2 id="ctaHead">Turn this into a plan</h2>
+        <p id="ctaCopy">
+          A transition advisor will walk your results, flag what a buyer would push on,
+          and outline what to address first.
+        </p>
+        <div class="btn-row">
+          <button class="btn" id="ctaPrimary">Schedule a readiness conversation</button>
+          <button class="btn btn-outline" id="ctaSecondary">Email me the full report</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="restart"><button id="restartBtn">Start over</button></div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Independent concept demonstration.</strong> Not affiliated with, authorized by,
+    or endorsed by RSM US LLP or RSM International. All trademarks belong to their
+    respective owners. Scoring model is illustrative and is not accounting, tax, valuation,
+    or investment advice.
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- ============ PITCH PANEL ============ -->
+<aside class="pitch" id="pitchPanel" aria-hidden="true" aria-label="Pitch mode notes">
+  <div class="pitch-head">
+    <h2>Pitch mode — why this works</h2>
+    <button class="close" id="pitchClose" aria-label="Close pitch notes">&times;</button>
+  </div>
+  <div class="pitch-body">
+
+    <section>
+      <h3>Where it sits in the funnel</h3>
+      <p>
+        This is a bottom-of-funnel conversion asset, not an awareness play. It assumes
+        the visitor already knows they may sell and is now self-qualifying. Traffic comes
+        from retargeting, paid search on transition intent terms, and the closing CTA of
+        mid-funnel content.
+      </p>
+      <p>
+        The mechanic is diagnostic, not promotional: the visitor gets a real read on their
+        own business, and the gap between their score and a market-ready one is the reason
+        to talk to us.
+      </p>
+    </section>
+
+    <section>
+      <h3>Why the score shows before the form</h3>
+      <p>
+        Gating the score kills completion. Gating the <em>explanation</em> does not — by the
+        time the number appears, the visitor is invested and now has a specific question
+        only the report answers. The number creates the itch; the report is the scratch.
+      </p>
+    </section>
+
+    <section>
+      <h3>Scoring model</h3>
+      <p>
+        Five dimensions, 0–4 points each, 20 total. Each dimension maps to a distinct
+        service line, so the score doubles as a routing signal.
+      </p>
+      <ul>
+        <li><strong>17–20 Market-Ready</strong> — diligence prep, sell-side QofE</li>
+        <li><strong>12–16 Positioned, With Gaps</strong> — targeted remediation</li>
+        <li><strong>7–11 Foundational Work</strong> — 12–24 month value creation plan</li>
+        <li><strong>0–6 Early Stage</strong> — nurture, structure and reporting first</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Lead routing</h3>
+      <table class="route-table">
+        <thead><tr><th>Signal</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>High score + near-term timeline</td><td>Route to transaction advisory within 1 business day</td></tr>
+          <tr><td>Low score + near-term timeline</td><td>Highest-value lead — urgent gap, live outreach</td></tr>
+          <tr><td>High score + no timeline</td><td>Quarterly nurture, valuation content</td></tr>
+          <tr><td>Low score + no timeline</td><td>Long-cycle nurture sequence</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">
+        Counter-intuitive but important: the <em>lowest</em> scores with the <em>soonest</em>
+        timelines are the best conversations, not the worst. That pairing is the sales
+        trigger the form alone would never surface.
+      </p>
+    </section>
+
+    <section>
+      <h3>Tracking plan</h3>
+      <p>Events push to <code>dataLayer</code> for GA4. Open the console to watch them fire.</p>
+      <ul>
+        <li><code>assessment_start</code></li>
+        <li><code>assessment_question</code> — index, dimension, answer, points</li>
+        <li><code>assessment_complete</code> — score, tier</li>
+        <li><code>assessment_abandon</code> — last question reached</li>
+        <li><code>generate_lead</code> — score, tier, timeline segment</li>
+        <li><code>assessment_cta</code> — which CTA</li>
+      </ul>
+      <p>
+        Question-level events give the web team a drop-off curve per question, so weak
+        wording gets found and fixed rather than guessed at.
+      </p>
+    </section>
+
+    <section>
+      <h3>Build notes</h3>
+      <ul>
+        <li>Single static HTML file, no dependencies, no build step</li>
+        <li>Brand tokens are four CSS variables at the top of the file</li>
+        <li>Keyboard operable, screen-reader labelled, honours reduced motion</li>
+        <li>Light and dark themes</li>
+        <li>Append <code>?embed=1</code> to strip the chrome for an iframe drop-in</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>What is faked here</h3>
+      <ul>
+        <li>Form does not submit — no endpoint, nothing stored</li>
+        <li>CTAs are inert; they need real scheduler and CRM destinations</li>
+        <li>Benchmark thresholds are illustrative and need practice-team sign-off</li>
+        <li>Copy needs a compliance and risk-management review before it ships</li>
+      </ul>
+    </section>
+
+  </div>
+</aside>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   ANALYTICS — GA4 via dataLayer.
+   Swap console.info for the real gtag/GTM container.
+   ============================================================ */
+window.dataLayer = window.dataLayer || [];
+function track(event, params){
+  var payload = Object.assign({event:event}, params || {});
+  window.dataLayer.push(payload);
+  console.info('[dataLayer]', payload);
+}
+
+/* ============================================================
+   CONTENT MODEL
+   Five dimensions, 0-4 points each, 20 total.
+   ============================================================ */
+var QUESTIONS = [
+  {
+    dim:'Financial Quality',
+    text:'How are your financial statements prepared today?',
+    sub:'The first thing a buyer tests is whether your numbers survive scrutiny. Everything downstream — price, structure, escrow — moves off this answer.',
+    options:[
+      {label:'Audited under US GAAP by an independent firm', hint:'Annual audit, unqualified opinion', points:4,
+       means:'You are starting from credibility. Buyers can move to valuation instead of spending the first month proving your numbers are real, which shortens diligence and narrows the escrow.',
+       next:'A sell-side quality of earnings report before you go to market. It lets you find and explain the adjustments yourself rather than having a buyer discover them and reprice.'},
+      {label:'Reviewed or compiled by an outside accountant', hint:'Outside CPA involvement, no full audit', points:3,
+       means:'Credible, but not conclusive. A buyer will still commission their own quality of earnings work, and any surprise it turns up becomes leverage against your price.',
+       next:'Move to audited statements for at least the two years before a sale, and run a sell-side quality of earnings review so you control what gets found.'},
+      {label:'Prepared internally on an accrual basis', hint:'In-house, accrual method', points:1,
+       means:'Accrual is the right basis, but internally prepared statements carry no independent assurance. Expect a longer diligence period and a buyer who assumes the worst on anything ambiguous.',
+       next:'Get external assurance in place and clean up revenue recognition, accruals, and any personal expenses running through the business — normally a 6 to 12 month effort.'},
+      {label:'Prepared internally, cash basis or informal', hint:'Cash basis or owner-maintained books', points:0,
+       means:'This is the single most common reason a deal reprices or dies. Cash-basis books hide working capital patterns and make normalized EBITDA nearly impossible to defend.',
+       next:'Convert to accrual, rebuild at least three years of clean statements, and separate personal from business expenses before any conversation with a buyer.'}
+    ]
+  },
+  {
+    dim:'Management Depth',
+    text:'If you were unavailable for ninety days, what would happen?',
+    sub:'Buyers are not purchasing your effort. They are purchasing cash flow that continues after you leave.',
+    options:[
+      {label:'It runs without disruption', hint:'A leadership team owns every function', points:4,
+       means:'You are selling a business rather than a job. This supports a higher multiple, a cleaner earn-out, and a shorter transition period after close.',
+       next:'Lock in the team that creates that value — retention agreements and incentives tied to the transaction, put in place before you go to market.'},
+      {label:'It runs well — a few decisions would wait for me', hint:'Minor bottleneck at the top', points:3,
+       means:'Strong position. The remaining risk is narrow enough to document rather than restructure, though a buyer will still probe which decisions only you make.',
+       next:'Write down the decisions that route through you and delegate them formally. Documented authority is what turns your judgment into a transferable process.'},
+      {label:'It slows noticeably', hint:'Key relationships and approvals run through me', points:1,
+       means:'A buyer reads this as owner dependence and prices it in — usually through a longer transition commitment from you, a larger earn-out, or a lower multiple.',
+       next:'Build the layer beneath you: hand off customer relationships deliberately and put a real second-in-command in place. This takes 12 to 24 months and cannot be rushed at the last minute.'},
+      {label:'It would stall', hint:'I am in most decisions every day', points:0,
+       means:'As structured, much of the enterprise value walks out with you. Buyers either discount heavily or require you to stay for years, which defeats the purpose of selling.',
+       next:'This is the highest-return work available to you before an exit. Start by documenting processes and hiring or promoting functional leaders — every month here compounds.'}
+    ]
+  },
+  {
+    dim:'Revenue Durability',
+    text:'What share of revenue comes from your top three customers?',
+    sub:'Concentration is not automatically a problem. Undocumented, unmanaged concentration is.',
+    options:[
+      {label:'Less than 15 percent', hint:'Broad, diversified base', points:4,
+       means:'Diversified revenue reads as durable revenue. No single customer loss threatens the thesis, which supports both valuation and a cleaner deal structure.',
+       next:'Document retention rates and cohort behaviour. Proving revenue is sticky as well as spread is what converts diversification into multiple.'},
+      {label:'Between 15 and 30 percent', hint:'Some concentration, manageable', points:3,
+       means:'Within the range most buyers accept, provided those relationships are contracted and not solely dependent on you personally.',
+       next:'Get multi-year agreements in place with your largest accounts and make sure the relationships sit with the company rather than with you.'},
+      {label:'Between 30 and 50 percent', hint:'Meaningful concentration', points:1,
+       means:'This will be a diligence focus. Expect buyers to seek indemnities, escrow, or an earn-out tied to those accounts renewing after close.',
+       next:'Deliberately grow the base beneath your top accounts and secure contractual commitments from them. Both matter, but adding new revenue moves the ratio faster.'},
+      {label:'More than 50 percent', hint:'Heavy dependence on a few accounts', points:0,
+       means:'A buyer sees an acquisition whose thesis fails if one relationship ends. This often shifts the structure toward earn-outs, or narrows your buyer pool to strategics who already know the customer.',
+       next:'Diversification is a multi-year project. Start now, and in parallel secure the longest contractual commitments your largest customers will sign.'}
+    ]
+  },
+  {
+    dim:'Structure and Tax',
+    text:'Have you modeled what you would actually keep after tax?',
+    sub:'Two owners can sign identical purchase prices and net very different amounts. Structure decided late is structure decided expensively.',
+    options:[
+      {label:'Yes — reviewed within the last 12 months', hint:'Entity structure and estate plan current', points:4,
+       means:'You are optimizing rather than reacting. Knowing your after-tax floor also tells you which offers are actually worth taking, regardless of headline price.',
+       next:'Keep the model live as the business changes, and pressure-test it against both an asset sale and a stock sale — the gap between them is often substantial.'},
+      {label:'Roughly — discussed but nothing documented', hint:'Informal conversations only', points:2,
+       means:'Directionally aware, but a rough number is not a plan. Most of the meaningful planning levers require a lead time measured in years, not weeks.',
+       next:'Commission a formal after-tax proceeds analysis now. Several strategies have holding-period requirements that make them unavailable if you wait for an LOI.'},
+      {label:'Not yet, but we know we need to', hint:'On the list, not started', points:1,
+       means:'The right instinct with the wrong clock. Structure, entity type, and estate planning all have deadlines that close quietly as a transaction approaches.',
+       next:'Start with an entity and structure review. It is the input to everything else, and it is the item most often discovered too late to fix.'},
+      {label:'We have not looked at it', hint:'No planning to date', points:0,
+       means:'You may be planning around a number you will not receive. The difference between a planned and unplanned exit routinely runs to a material share of proceeds.',
+       next:'A structure and after-tax proceeds review, before any other exit work. It changes what the rest of the plan should optimize for.'}
+    ]
+  },
+  {
+    dim:'Transition Timeline',
+    text:'Where are you in the process today?',
+    sub:'Timing determines which of the above can still be fixed and which now has to be explained instead.',
+    options:[
+      {label:'Under an LOI or actively in market', hint:'A live process', points:4,
+       means:'Execution phase. The value now is in defending your numbers through diligence and keeping the deal from repricing between signing and close.',
+       next:'Diligence support and sell-side readiness. At this stage, protecting the price you have been offered is worth more than pursuing a higher one.'},
+      {label:'Preparing to go to market within 12 months', hint:'Near-term process', points:3,
+       means:'The right window to be asking these questions. Twelve months is enough to fix reporting and documentation, though not enough to rebuild management depth.',
+       next:'Sequence the work by what a buyer sees first — financial statements, then documentation, then the narrative. Anything structural needs to start immediately.'},
+      {label:'Two to five years out', hint:'Planning horizon', points:2,
+       means:'The most valuable position to be in. Every issue in this assessment is still fully fixable, including the ones that take years and cannot be accelerated.',
+       next:'Build a value creation plan against your lowest-scoring dimensions and work it deliberately. This horizon is where readiness work earns its highest return.'},
+      {label:'No timeline — exploring options', hint:'Early consideration', points:1,
+       means:'No urgency, and that is an advantage rather than a gap. Readiness work also improves how the business runs whether or not you ever sell.',
+       next:'Establish a baseline valuation so you can measure progress, then address whichever dimension scored lowest here first.'}
+    ]
+  }
+];
+
+var TIERS = [
+  {min:17, name:'Market-Ready', cls:'', title:'You are in strong shape for a transaction.',
+   copy:'Your fundamentals hold up to the scrutiny a buyer applies. The remaining work is about protecting value through diligence rather than building it — controlling the narrative before someone else writes it for you.',
+   ctaHead:'Protect the value you have built', 
+   ctaCopy:'A sell-side readiness review finds what a buyer would find, while you can still decide how it gets explained.'},
+  {min:12, name:'Positioned, With Gaps', cls:'t-blue', title:'Fundamentally sound, with specific issues to close.',
+   copy:'The core of the business would hold up, but there are identifiable gaps a buyer will find and use. These are targeted fixes rather than a rebuild — the question is whether you address them on your schedule or theirs.',
+   ctaHead:'Close the gaps before a buyer finds them',
+   ctaCopy:'Walk your results with a transition advisor and get a sequenced plan for the specific items holding your score down.'},
+  {min:7, name:'Foundational Work Required', cls:'t-warn', title:'Meaningful work stands between you and a clean process.',
+   copy:'Several dimensions would materially affect price or structure today. None of this is unusual and none of it is permanent, but it is real work with real lead times — which makes your timeline the most important variable.',
+   ctaHead:'Build the plan while there is still time',
+   ctaCopy:'A structured 12 to 24 month readiness plan, sequenced so the longest-lead items start first.'},
+  {min:0, name:'Early Stage', cls:'t-alert', title:'You are early — and that is genuinely an advantage.',
+   copy:'A sale today would be difficult on your terms. But nearly everything measured here is fixable with enough runway, and the same work that makes a business sellable makes it better to own in the meantime.',
+   ctaHead:'Start with the fundamentals',
+   ctaCopy:'Begin with reporting and structure. They are the foundation every other piece of readiness work builds on.'}
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var idx = 0;
+var answers = new Array(QUESTIONS.length).fill(null);
+var completed = false;
+var started = false;
+var CIRC = 2 * Math.PI * 64;
+
+var $ = function(id){ return document.getElementById(id); };
+var screens = {
+  intro:   $('screen-intro'),
+  question:$('screen-question'),
+  results: $('screen-results')
+};
+
+function show(name){
+  Object.keys(screens).forEach(function(k){
+    screens[k].classList.toggle('active', k === name);
+  });
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+/* ============================================================
+   QUESTION RENDER
+   ============================================================ */
+function renderQuestion(){
+  var q = QUESTIONS[idx];
+  $('progressLabel').textContent = 'Question ' + (idx + 1) + ' of ' + QUESTIONS.length;
+  $('progressDim').textContent = q.dim;
+  $('progressFill').style.width = ((idx) / QUESTIONS.length * 100) + '%';
+  $('qText').textContent = q.text;
+  $('qSub').textContent = q.sub;
+  $('backBtn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+
+  var box = $('options');
+  box.innerHTML = '';
+  q.options.forEach(function(opt, i){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option';
+    btn.setAttribute('role','radio');
+    btn.setAttribute('aria-checked', answers[idx] === i ? 'true' : 'false');
+    btn.innerHTML =
+      '<span class="radio" aria-hidden="true"></span>' +
+      '<span class="body"><span class="label">' + opt.label + '</span>' +
+      '<span class="hint">' + opt.hint + '</span></span>' +
+      '<span class="key" aria-hidden="true">' + (i + 1) + '</span>';
+    btn.addEventListener('click', function(){ choose(i); });
+    box.appendChild(btn);
+  });
+
+  var first = box.querySelector('.option[aria-checked="true"]') || box.querySelector('.option');
+  if (first) first.focus({preventScroll:true});
+}
+
+function choose(i){
+  var q = QUESTIONS[idx];
+  answers[idx] = i;
+  Array.prototype.forEach.call($('options').children, function(el, n){
+    el.setAttribute('aria-checked', n === i ? 'true' : 'false');
+  });
+  track('assessment_question', {
+    question_index: idx + 1,
+    dimension: q.dim,
+    answer: q.options[i].label,
+    points: q.options[i].points
+  });
+  setTimeout(function(){
+    if (idx < QUESTIONS.length - 1){ idx++; renderQuestion(); }
+    else { finish(); }
+  }, 260);
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function totalScore(){
+  return answers.reduce(function(sum, a, i){
+    return sum + (a === null ? 0 : QUESTIONS[i].options[a].points);
+  }, 0);
+}
+function tierFor(score){
+  for (var i = 0; i < TIERS.length; i++){ if (score >= TIERS[i].min) return TIERS[i]; }
+  return TIERS[TIERS.length - 1];
+}
+function severity(points){
+  if (points >= 3) return '';
+  if (points >= 1) return 'warn';
+  return 'alert';
+}
+
+function finish(){
+  completed = true;
+  var score = totalScore();
+  var tier  = tierFor(score);
+
+  $('progressFill').style.width = '100%';
+
+  $('tierBadge').textContent = tier.name;
+  $('tierBadge').className = 'tier-badge ' + tier.cls;
+  $('tierTitle').textContent = tier.title;
+  $('tierCopy').textContent  = tier.copy;
+  $('ctaHead').textContent   = tier.ctaHead;
+  $('ctaCopy').textContent   = tier.ctaCopy;
+
+  // Dimension bars
+  var bars = $('bars');
+  bars.innerHTML = '';
+  QUESTIONS.forEach(function(q, i){
+    var pts = q.options[answers[i]].points;
+    var row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML =
+      '<div class="bar-name">' + q.dim + '</div>' +
+      '<div class="bar-score">' + pts + ' / 4</div>' +
+      '<div class="bar-track"><div class="bar-fill ' +
+        (severity(pts) ? 'f-' + severity(pts) : '') + '"></div></div>';
+    bars.appendChild(row);
+    setTimeout(function(){
+      // A zero score still needs a visible mark — an empty track reads as
+      // "no data" rather than "this is the problem".
+      row.querySelector('.bar-fill').style.width =
+        Math.max(pts / 4 * 100, 3.5) + '%';
+    }, 260 + i * 90);
+  });
+
+  // Findings (rendered now, revealed after the gate)
+  var wrapEl = $('findings');
+  wrapEl.innerHTML = '';
+  QUESTIONS.forEach(function(q, i){
+    var opt = q.options[answers[i]];
+    var sev = severity(opt.points);
+    var lbl = opt.points >= 3 ? 'Strength' : (opt.points >= 1 ? 'Watch' : 'Priority');
+    var card = document.createElement('div');
+    card.className = 'finding';
+    card.innerHTML =
+      '<div class="finding-head">' +
+        '<span class="finding-dim">' + q.dim + '</span>' +
+        '<span class="pill ' + (sev ? 'p-' + sev : '') + '">' + lbl + '</span>' +
+      '</div>' +
+      '<dl>' +
+        '<div><dt>What you told us</dt><dd><strong>' + opt.label + '</strong></dd></div>' +
+        '<div><dt>What it means to a buyer</dt><dd>' + opt.means + '</dd></div>' +
+        '<div><dt>Where to start</dt><dd>' + opt.next + '</dd></div>' +
+      '</dl>';
+    wrapEl.appendChild(card);
+  });
+
+  show('results');
+
+  // Animate dial + count-up
+  setTimeout(function(){
+    $('dialVal').style.strokeDashoffset = CIRC - (score / 20) * CIRC;
+    var n = 0, step = Math.max(1, Math.round(score / 18));
+    var tick = setInterval(function(){
+      n = Math.min(score, n + step);
+      $('scoreNum').textContent = n;
+      if (n >= score) clearInterval(tick);
+    }, 42);
+  }, 120);
+
+  track('assessment_complete', {score:score, max:20, tier:tier.name});
+}
+
+/* Timeline segment drives lead routing in production. */
+function timelineSegment(){
+  var a = answers[4];
+  if (a === 0 || a === 1) return 'near_term';
+  if (a === 2) return 'mid_term';
+  return 'no_timeline';
+}
+
+/* ============================================================
+   GATE
+   ============================================================ */
+/* Enter in the email field submits. Implicit submission is unreliable
+   across browsers and embedded webviews, so bind it explicitly. */
+$('emailInput').addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){
+    e.preventDefault();
+    $('gateForm').requestSubmit
+      ? $('gateForm').requestSubmit()
+      : $('gateForm').dispatchEvent(new Event('submit', {cancelable:true}));
+  }
+});
+
+/* Clear the error state as soon as they start correcting it. */
+$('emailInput').addEventListener('input', function(){
+  this.removeAttribute('aria-invalid');
+  $('formErr').classList.remove('show');
+});
+
+$('gateForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var input = $('emailInput');
+  var val = input.value.trim();
+  var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+
+  if (!ok){
+    input.setAttribute('aria-invalid','true');
+    $('formErr').classList.add('show');
+    input.focus();
+    return;
+  }
+  input.removeAttribute('aria-invalid');
+  $('formErr').classList.remove('show');
+
+  var score = totalScore();
+  var tier  = tierFor(score);
+
+  // Production: POST to marketing automation here. Nothing leaves the page in this demo.
+  track('generate_lead', {
+    score: score,
+    tier: tier.name,
+    timeline_segment: timelineSegment(),
+    email_domain: val.split('@')[1] || ''
+  });
+
+  $('gate').style.display = 'none';
+  var d = $('detail');
+  d.classList.add('unlocked');
+  d.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+$('startBtn').addEventListener('click', function(){
+  started = true;
+  track('assessment_start', {});
+  idx = 0;
+  renderQuestion();
+  show('question');
+});
+
+$('backBtn').addEventListener('click', function(){
+  if (idx > 0){ idx--; renderQuestion(); }
+});
+
+$('restartBtn').addEventListener('click', function(){
+  idx = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  completed = false;
+  $('gate').style.display = '';
+  $('detail').classList.remove('unlocked');
+  $('emailInput').value = '';
+  $('dialVal').style.strokeDashoffset = CIRC;
+  $('scoreNum').textContent = '0';
+  track('assessment_restart', {});
+  show('intro');
+});
+
+$('ctaPrimary').addEventListener('click', function(){
+  track('assessment_cta', {cta:'schedule_conversation', score:totalScore()});
+  alert('Demo — this routes to the scheduling tool, pre-filled with the score and timeline segment.');
+});
+$('ctaSecondary').addEventListener('click', function(){
+  track('assessment_cta', {cta:'email_report', score:totalScore()});
+  alert('Demo — this triggers the PDF report send from the marketing automation platform.');
+});
+
+/* Keyboard: 1-4 to answer, arrows to move, backspace to go back. */
+document.addEventListener('keydown', function(e){
+  if (!screens.question.classList.contains('active')) return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= QUESTIONS[idx].options.length){
+    e.preventDefault();
+    choose(n - 1);
+    return;
+  }
+  var opts = Array.prototype.slice.call($('options').children);
+  var pos = opts.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+    e.preventDefault();
+    opts[(pos + 1 + opts.length) % opts.length].focus();
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+    e.preventDefault();
+    opts[(pos - 1 + opts.length) % opts.length].focus();
+  } else if (e.key === 'Backspace' && idx > 0){
+    e.preventDefault();
+    idx--; renderQuestion();
+  }
+});
+
+/* Drop-off signal: which question they stalled on. */
+window.addEventListener('pagehide', function(){
+  if (started && !completed){
+    track('assessment_abandon', {last_question: idx + 1, dimension: QUESTIONS[idx].dim});
+  }
+});
+
+/* ============================================================
+   PITCH PANEL
+   ============================================================ */
+var panel = $('pitchPanel'), scrim = $('scrim'), toggle = $('pitchToggle');
+function setPitch(open){
+  panel.classList.toggle('open', open);
+  panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+  scrim.classList.toggle('show', open);
+  toggle.setAttribute('aria-pressed', open ? 'true' : 'false');
+  if (open) track('pitch_mode_open', {});
+}
+toggle.addEventListener('click', function(){ setPitch(!panel.classList.contains('open')); });
+$('pitchClose').addEventListener('click', function(){ setPitch(false); toggle.focus(); });
+scrim.addEventListener('click', function(){ setPitch(false); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && panel.classList.contains('open')) setPitch(false);
+});
+
+/* ============================================================
+   EMBED MODE — ?embed=1 strips the page chrome for an iframe.
+   ============================================================ */
+if (new URLSearchParams(window.location.search).get('embed') === '1'){
+  document.body.classList.add('embed');
+}
+
+})();
+</script>
+</body>
+</html>
